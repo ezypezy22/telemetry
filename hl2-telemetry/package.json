@@ -39,11 +39,14 @@
         "AppImage",
         "deb"
       ],
-      "category": "HamRadio"
+      "category": "HamRadio",
+      "maintainer": "ezypezy22 <ezypezy22@users.noreply.github.com>"
     }
   },
   "devDependencies": {
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0"
-  }
+  },
+  "homepage": "https://github.com/ezypezy22/telemetry",
+  "author": "ezypezy22"
 }
