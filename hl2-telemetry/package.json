@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "sim": "node tools/sim.js",
-    "test": "node --test test/",
+    "test": "node --test",
     "dist": "electron-builder"
   },
   "build": {
