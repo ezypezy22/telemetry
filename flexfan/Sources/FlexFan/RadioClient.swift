@@ -143,7 +143,7 @@ final class RadioClient {
     private static let infoSeq = 3
 
     init() {
-        host = UserDefaults.standard.string(forKey: "radioHost") ?? "10.43.10.80"
+        host = UserDefaults.standard.string(forKey: "radioHost") ?? ""
         UserDefaults.standard.register(defaults: [
             "alertsEnabled": true, "alertTempMax": 70.0, "alertFanMin": 300.0, "alertVoltMin": 12.0, "alertSWRMax": 3.0,
         ])
@@ -249,6 +249,10 @@ final class RadioClient {
 
     func connect() {
         disconnect()
+        guard !host.isEmpty else {
+            status = "Enter your radio's IP address and press Connect"
+            return
+        }
         status = "Connecting to \(host)…"
         startListener()
 

@@ -21,7 +21,7 @@ Needs macOS 14+ and the Swift toolchain (Xcode or the Command Line Tools).
     ./build.sh        # builds FlexFan.app next to the script (ad-hoc signed)
 
 On first launch macOS asks for **Local Network** access; allow it. Enter the radio's IP address in the
-window header (the default is a placeholder from the author's network). The app listens on UDP port
+window header and press Connect; it is remembered for next time. The app listens on UDP port
 14991 for meter data, so it can run alongside SmartSDR.
 
 GPS position is deliberately not read or stored.
