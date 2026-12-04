@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HL2 Telemetry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="title">HL2 // TELEMETRY</div>
+      <div class="sub"><span id="dot" class="dot"></span><span id="status">DISCONNECTED</span></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="seg" id="range">
+      <button data-s="300">5 min</button><button data-s="3600" class="on">1 hr</button><button data-s="21600">6 hr</button><button data-s="86400">24 hr</button>
+    </div>
+    <select id="exportSel" title="Export history">
+      <option value="">Export…</option>
+      <option value="csv-view">CSV – visible range</option>
+      <option value="csv-all">CSV – all history</option>
+      <option value="json-all">JSON – all history</option>
+    </select>
+    <div class="pop-wrap">
+      <button id="alertBtn" title="Alert thresholds">🔔</button>
+      <div id="alertPop" class="pop" hidden>
+        <label class="row"><input type="checkbox" id="alertsOn"> Alerts and notifications</label>
+        <label class="row">Temperature above <input type="number" id="tempMax" step="1" min="20" max="120"> °C</label>
+        <label class="row">Supply below <input type="number" id="voltMin" step="0.1" min="5" max="14"> V</label>
+        <p class="hint">A condition must last about 3 seconds before it alerts.</p>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fahr"> °F</label>
+    <input id="host" placeholder="Radio IP" spellcheck="false">
+    <button id="discover">Find</button>
+    <button id="connect" class="primary">Connect</button>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <section class="chips" id="chips"></section>
+    <div class="sect"><span>TX SESSION</span><button id="resetTx" class="link">Reset</button></div>
+    <section class="chips" id="txChips"></section>
+    <section class="tiles" id="tiles"></section>
+
+    <div class="sect"><span>RAW VALUES &amp; DIAGNOSTICS</span></div>
+    <section class="diag">
+      <div class="panel">
+        <p class="hint">Decoded values use the usual Hermes-Lite 2 word assignments and conversion formulas, which are
+          <b>not yet verified against real hardware</b>. Compare them with a reference program (Quisk, Thetis, …). If anything
+          is off, press <b>Save diagnostic report</b> and send the file back.</p>
+        <table id="ainTable"><thead><tr><th>Word</th><th>Raw</th><th>Hex</th><th>Used as</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="panel">
+        <table id="addrTable"><thead><tr><th>Address</th><th>C1 C2 C3 C4</th><th>Seen</th></tr></thead><tbody></tbody></table>
+        <textarea id="notes" rows="4" placeholder="Optional notes for the report: what your reference software shows (temperature, supply voltage, current…), firmware, anything odd."></textarea>
+        <div class="row-btns">
+          <button id="saveReport" class="primary">Save diagnostic report</button>
+          <button id="copyReport">Copy report</button>
+          <span id="reportMsg" class="hint"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: hl2-telemetry packages
+on:
+  push:
+    tags: ['hl2-v*']
+  pull_request:
+    paths: ['hl2-telemetry/**', '.github/workflows/hl2-telemetry.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: hl2-telemetry
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hl2-telemetry/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'   # unsigned; add signing secrets to sign/notarize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hl2-telemetry-${{ matrix.os }}
+          path: |
+            hl2-telemetry/dist/*.dmg
+            hl2-telemetry/dist/*.zip
+            hl2-telemetry/dist/*.exe
+            hl2-telemetry/dist/*.AppImage
+            hl2-telemetry/dist/*.deb

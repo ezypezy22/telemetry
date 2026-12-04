@@ -1,0 +1,49 @@
+{
+  "name": "hl2-telemetry",
+  "productName": "HL2 Telemetry",
+  "version": "0.1.0",
+  "description": "Live telemetry for the Hermes Lite 2 (temperature, supply voltage, PA current, power, TX stats)",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "sim": "node tools/sim.js",
+    "test": "node --test test/",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "local.hl2telemetry",
+    "productName": "HL2 Telemetry",
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "HL2 Telemetry connects to your Hermes Lite 2 to read telemetry."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "HamRadio"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
