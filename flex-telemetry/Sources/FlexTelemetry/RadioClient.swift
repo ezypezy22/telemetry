@@ -14,7 +14,7 @@ struct AlertItem: Identifiable, Equatable {
     let message: String
 }
 
-/// Lets alert banners show even while FlexFan is the frontmost app.
+/// Lets alert banners show even while Flex Telemetry is the frontmost app.
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler handler: @escaping (UNNotificationPresentationOptions) -> Void) {
@@ -169,6 +169,7 @@ final class RadioClient {
 
     private static var historyURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            // Folder keeps its original name ("FlexFan") so history saved before the rename is still found.
             .appendingPathComponent("FlexFan", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("history.json")
@@ -561,7 +562,7 @@ final class RadioClient {
     private func notify(_ alert: AlertItem) {
         guard Bundle.main.bundleIdentifier != nil else { return }
         let content = UNMutableNotificationContent()
-        content.title = "FlexFan alert"
+        content.title = "Flex Telemetry alert"
         content.body = alert.message
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "\(alert.id)-\(Date().timeIntervalSince1970)", content: content, trigger: nil))

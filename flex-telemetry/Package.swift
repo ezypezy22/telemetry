@@ -2,9 +2,9 @@
 import PackageDescription
 
 let package = Package(
-    name: "FlexFan",
+    name: "FlexTelemetry",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "FlexFan", path: "Sources/FlexFan")
+        .executableTarget(name: "FlexTelemetry", path: "Sources/FlexTelemetry")
     ]
 )

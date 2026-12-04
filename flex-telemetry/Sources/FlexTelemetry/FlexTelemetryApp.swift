@@ -1,12 +1,12 @@
 import SwiftUI
 
 @main
-struct FlexFanApp: App {
+struct FlexTelemetryApp: App {
     @State private var radio = RadioClient()
     @AppStorage("useFahrenheit") private var fahrenheit = false
 
     var body: some Scene {
-        WindowGroup("FlexFan") {
+        WindowGroup("Flex Telemetry") {
             ContentView().environment(radio)
         }
         .defaultSize(width: 1500, height: 780)

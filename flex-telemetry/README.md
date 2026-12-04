@@ -1,4 +1,4 @@
-# FlexFan
+# Flex Telemetry
 
 A macOS dashboard for the FlexRadio 8000 series, built with SwiftUI and developed against an 8600.
 It talks to the radio over the SmartSDR network API (TCP 4992 for commands and status, UDP for meter data).
@@ -18,7 +18,7 @@ The fan speed is read-only. The API has no control for it.
 
 Needs macOS 14+ and the Swift toolchain (Xcode or the Command Line Tools).
 
-    ./build.sh        # builds FlexFan.app next to the script (ad-hoc signed)
+    ./build.sh        # builds "Flex Telemetry.app" next to the script (ad-hoc signed)
 
 On first launch macOS asks for **Local Network** access; allow it. Enter the radio's IP address in the
 window header and press Connect; it is remembered for next time. The app listens on UDP port

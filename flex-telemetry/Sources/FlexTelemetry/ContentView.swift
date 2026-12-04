@@ -221,7 +221,7 @@ struct ContentView: View {
         let stamp = Date().formatted(.verbatim("\(year: .defaultDigits)\(month: .twoDigits)\(day: .twoDigits)-\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))\(minute: .twoDigits)", locale: .current, timeZone: .current, calendar: .current))
         let panel = NSSavePanel()
         panel.allowedContentTypes = [format == .csv ? .commaSeparatedText : .json]
-        panel.nameFieldStringValue = "flexfan-\(stamp)." + (format == .csv ? "csv" : "json")
+        panel.nameFieldStringValue = "flex-telemetry-\(stamp)." + (format == .csv ? "csv" : "json")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try data.write(to: url, options: .atomic)
